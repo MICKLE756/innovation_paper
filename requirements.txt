@@ -1,0 +1,34 @@
+# 整个爬虫项目统一依赖（innovation + papers + innovation_cleaning/paper_cleaning）
+# 安装：pip install -r requirements.txt -i https://pypi.org/simple/
+
+# ========== 核心：数据处理 + Excel ==========
+pandas
+openpyxl
+
+# ========== HTTP 请求 ==========
+requests
+urllib3
+cloudscraper                  # phyorg/scienceorg: 绕过 Cloudflare
+curl-cffi                     # scienceorg: Chrome TLS 指纹模拟
+playwright                    # scienceorg: 每日用本机 Chrome 登录并导出 Cookie
+
+# ========== HTML 解析 ==========
+beautifulsoup4
+
+# ========== RSS ==========
+feedparser                    # phyorg/nature/ieee_spectrum/technode/scienceorg: RSS 采集
+
+# ========== 日期处理 ==========
+python-dateutil
+
+# ========== 数据库 ==========
+pymysql
+
+# ========== GPT 过滤/翻译 ==========
+openai
+
+# ========== 去重聚类（innovation_cleaning/paper_cleaning：TF-IDF 相似度） ==========
+scikit-learn
+
+# ========== 可选：Windows 系统证书 ==========
+# truststore

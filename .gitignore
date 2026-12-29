@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Excel output (if generated during runtime)
+*.xlsx
+!optimization_results.xlsx
+
+# Logs
+*.log
+logs/
+
+# Runtime crawl / clean output
+output/
+spider/papers_spider/preprint/preprint_data/
+
+# Secrets and local login state
+.env
+.env.*
+spider/innovation_spider/scienceorg/browser_profile/
+spider/innovation_spider/scienceorg/scienceorg_cookies.login.txt
+spider/innovation_spider/scienceorg/scienceorg_cookies.txt
+spider/innovation_spider/scienceorg/scienceorg_cookies.daily
+spider/innovation_spider/scienceorg/scienceorg_browser_ua.txt
+spider/innovation_spider/scienceorg/scienceorg_impersonate.txt

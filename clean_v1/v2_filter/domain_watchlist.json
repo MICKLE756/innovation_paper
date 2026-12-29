@@ -1,0 +1,51 @@
+{
+  "version": "2026-12-v1",
+  "inject_mode": "always",
+  "description": "外置动态扩展关注方向配置。无需修改 Python 代码，直接增删条目即可生效；当条目增多（如 >10 条）时可将 inject_mode 切换为 'on_keyword_hit'，改为仅在文章命中 keywords 时按篇注入 user H 段。",
+  "ecig_hnb": [
+    {
+      "name": "加香与感官缓释",
+      "desc": "香精香料、微胶囊/爆珠包埋缓释、合成凉味剂/甜味剂/辣味感官调节物、热裂解风味保持与异味抑制",
+      "keywords": ["flavorant", "flavourant", "microcapsule", "encapsulation", "cooling agent", "aroma release", "capsaicinoid", "menthol", "sweetener", "香精", "加香", "微胶囊", "爆珠", "凉味剂", "缓释"]
+    },
+    {
+      "name": "纸基与纤维基材",
+      "desc": "特种功能纸基、纤维素与无纺布载体（含口含尼古丁袋袋材）、再造烟叶、PLA聚乳酸降温段、滤棒丝束、阻隔包装膜",
+      "keywords": ["paper-based", "paper battery", "cellulose", "nonwoven", "reconstituted tobacco", "polylactic acid", "PLA", "filter tow", "barrier film", "纸基", "纤维素", "无纺布", "降温段", "再造烟叶", "滤棒", "阻隔包装"]
+    },
+    {
+      "name": "热解减害与有害物抑制",
+      "desc": "HPHCs（醛酮/羰基等有害热解副产物）源头抑制、低温催化过滤、沸石/分子筛/活性炭选择性吸附、气溶胶成分在线检测（注：不同于纯人体毒理/流行病学暴露研究）",
+      "keywords": ["pyrolysis", "carbonyl", "HPHC", "catalytic filtration", "zeolite", "molecular sieve", "activated carbon", "harm reduction material", "热解", "减害", "有害物抑制", "催化过滤", "沸石", "分子筛"]
+    },
+    {
+      "name": "环保可降解与快拆回收",
+      "desc": "响应海外环保法规的可拆卸电池快拆结构、生物可降解壳体与滤嘴、无胶超声焊接与易拆解模块化设计",
+      "keywords": ["removable battery", "biodegradable", "compostable", "ultrasonic welding", "disassembly", "modular recycling", "可拆卸电池", "快拆", "可降解", "环保壳体", "超声焊接"]
+    },
+    {
+      "name": "微泵微阀与防油污传感",
+      "desc": "压电微泵/电渗泵/微阀定量供液、MEMS压差咪头防油污防冷凝封装、超低功耗NFC/触控硬件级童锁与防伪器件",
+      "keywords": ["micropump", "microvalve", "piezoelectric pump", "oleophobic membrane", "MEMS microphone", "pressure sensor", "e-nose", "NFC", "微泵", "微阀", "咪头", "防油污", "电子鼻"]
+    },
+    {
+      "name": "非烟草植物基材与新型雾化介质",
+      "desc": "草本/茶叶/植物纤维非烟草HNB基材、无尼古丁功能吸入介质热稳定配方、口含袋水分活度(Aw)与保湿控释工艺",
+      "keywords": ["herbal substrate", "tea-based", "tobacco-free", "nicotine-free aerosol", "water activity", "humectant", "草本基材", "非烟草", "水分活度", "保湿控释", "雾化介质"]
+    }
+  ],
+  "beauty_device": [
+    {
+      "name": "贴肤光学与微电协同",
+      "desc": "高稳定纯红光/近红外Micro-LED或钙钛矿治疗模组、无针透皮/微射流导入、耐汗防潮生物相容柔性贴片",
+      "keywords": ["photobiomodulation", "pure-red LED", "needleless", "transdermal", "sweat-impervious", "electrotherapy", "红光治疗", "无针透皮", "贴肤防水"]
+    }
+  ],
+  "medical_atomization": [
+    {
+      "name": "黏膜递送与微粒工程",
+      "desc": "无针鼻喷/肺部黏膜递送载体、超声可编程靶向释放、治疗性纳米/微米颗粒粒径规模化制备工艺",
+      "keywords": ["nasal delivery", "mucosal delivery", "jet injection", "ultrasound-programmable", "nanoparticle manufacturing", "鼻喷", "黏膜递送", "粒径控制", "超声给药"]
+    }
+  ]
+}
