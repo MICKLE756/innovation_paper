@@ -68,12 +68,11 @@ def main() -> int:
                 "--sources", "arxiv", "biorxiv", "medrxiv",
                 "--bio-pages", os.environ.get("PREPRINT_BIO_PAGES", "40"),
                 "--arxiv-pages", os.environ.get("PREPRINT_ARXIV_PAGES", "30"),
-                "--write-mysql",
             ]
             jobs.append((
                 "paper/preprint",
                 preprint_script,
-                None,
+                {"PAPER_OUTPUT_DIR": paper_out},
                 preprint_argv,
             ))
 

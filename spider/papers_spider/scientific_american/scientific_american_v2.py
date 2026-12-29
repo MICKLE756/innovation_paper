@@ -52,7 +52,7 @@ LIST_URL = "https://www.scientificamerican.com/latest/"
 SITEMAP_INDEX_URL = "https://www.scientificamerican.com/platform/syndication/sitemaps/"
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
-OUTPUT_FILE = os.environ.get("PAPER_OUTPUT_FILE", "scientific_american_papers_v2.xlsx")
+OUTPUT_FILE = com.resolve_output_file(WEBSITE_KEY, "scientific_american.xlsx")
 
 HEADERS = {
     "User-Agent": (

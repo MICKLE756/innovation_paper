@@ -21,6 +21,31 @@ from datetime import datetime, timedelta, timezone
 import pandas as pd
 from dateutil import parser as date_parser
 
+_PAPERS_SPIDER_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(_PAPERS_SPIDER_DIR))
+
+
+def default_paper_output_dir() -> str:
+    raw = (os.environ.get("PAPER_OUTPUT_DIR") or "").strip()
+    if raw:
+        return raw
+    return os.path.join(_PROJECT_ROOT, "output", "daily", "papers")
+
+
+def resolve_output_file(website_key: str, default_name: str | None = None) -> str:
+    """论文 Excel 副本路径。默认写到 output/daily/papers，不落到爬虫目录。"""
+    env_file = (os.environ.get("PAPER_OUTPUT_FILE") or "").strip()
+    out_dir = default_paper_output_dir()
+    if env_file:
+        path = env_file if os.path.isabs(env_file) else os.path.join(out_dir, env_file)
+    else:
+        name = (default_name or "").strip() or ("%s.xlsx" % ((website_key or "").strip() or "paper"))
+        path = name if os.path.isabs(name) else os.path.join(out_dir, name)
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    return path
+
 
 # 论文采集统一字段（中文表头）
 # 界面主要用：标题、详情页URL、摘要、来源信息（期刊）

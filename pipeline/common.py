@@ -135,6 +135,7 @@ def apply_window(
     os.environ["INNOVATION_END_DATE"] = end_s
     os.environ["PAPER_START_DATE"] = start_s
     os.environ["INNOVATION_OUTPUT_DIR"] = os.path.join(ROOT, "output", "daily", "innovation")
+    os.environ["PAPER_OUTPUT_DIR"] = os.path.join(ROOT, "output", "daily", "papers")
     os.environ["INNOVATION_SKIP_SOURCE"] = "mysql"
     os.environ["PAPER_SKIP_SOURCE"] = "mysql"
     os.environ["SCIENCEORG_SKIP_SOURCE"] = "mysql"
@@ -197,6 +198,7 @@ def apply_window(
         os.environ.setdefault("PREPRINT_BIO_PAGES", "40")
         os.environ.setdefault("CRAWL_SITE_TIMEOUT", "7200")
     os.makedirs(os.environ["INNOVATION_OUTPUT_DIR"], exist_ok=True)
+    os.makedirs(os.environ["PAPER_OUTPUT_DIR"], exist_ok=True)
     return start_s, end_s
 
 

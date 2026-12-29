@@ -90,14 +90,14 @@ def _cfg_date_range(default_start: str = "2025-01-01", default_end: str = "") ->
 
 def _cfg_output_file(default_name: str) -> str:
     name = _cfg_env_first("SCIENCEORG_OUTPUT_FILE") or default_name
-    out_dir = _cfg_env_first("INNOVATION_OUTPUT_DIR")
-    if out_dir:
-        try:
-            os.makedirs(out_dir, exist_ok=True)
-            return os.path.join(out_dir, name)
-        except Exception:
-            pass
-    return os.path.join(_SCRIPT_DIR, name) if not os.path.isabs(name) else name
+    out_dir = _cfg_env_first("INNOVATION_OUTPUT_DIR") or os.path.normpath(
+        os.path.join(_SCRIPT_DIR, "..", "..", "..", "output", "daily", "innovation")
+    )
+    path = name if os.path.isabs(name) else os.path.join(out_dir, name)
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    return path
 
 
 def _cfg_full_backfill(default: bool = True) -> bool:

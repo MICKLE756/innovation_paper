@@ -48,7 +48,7 @@ MODULES = {
     "computer-science": "https://www.quantamagazine.org/computer-science/",
 }
 
-OUTPUT_FILE = os.environ.get("PAPER_OUTPUT_FILE", "quanta_papers_v2.xlsx")
+OUTPUT_FILE = com.resolve_output_file(WEBSITE_KEY, "quantamagazine.xlsx")
 # 0=关闭：即使多页都在库也继续翻，直到列表尽头或触及起始日（补历史必开）
 LIST_EMPTY_PAGE_TOLERANCE = int(os.environ.get("QUANTA_LIST_EMPTY_PAGES", "0"))
 SKIP_SOURCE = (os.environ.get("PAPER_SKIP_SOURCE") or "both").strip().lower()

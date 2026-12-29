@@ -52,7 +52,7 @@ from common import html as com_html
 
 WEBSITE_KEY = "ieee_spectrum"
 BASE_URL = "https://spectrum.ieee.org"
-OUTPUT_FILE = os.environ.get("PAPER_OUTPUT_FILE", "ieee_spectrum_papers_v2.xlsx")
+OUTPUT_FILE = com.resolve_output_file(WEBSITE_KEY, "ieee_spectrum.xlsx")
 
 # 主题栏目列表页（environment→climate-tech；sensors 已下线）
 TOPIC_SLUGS = [

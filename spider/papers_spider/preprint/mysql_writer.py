@@ -49,6 +49,19 @@ def _import_paper_mysql():
     return paper_mysql
 
 
+def _import_common_paper_v2():
+    path = str(_PAPERS_SPIDER)
+    if path not in sys.path:
+        sys.path.insert(0, path)
+    import common_paper_v2  # noqa: WPS433
+
+    return common_paper_v2
+
+
+def default_excel_dir() -> Path:
+    return Path(_import_common_paper_v2().default_paper_output_dir())
+
+
 def _text(value: Any) -> str:
     if value is None:
         return ""
@@ -98,30 +111,6 @@ def paper_to_zh_row(row: Mapping[str, Any]) -> tuple[str, dict[str, str]]:
     return website, zh
 
 
-def en_record_to_zh_row(record: Mapping[str, Any]) -> tuple[str, dict[str, str]]:
-    """db_papers 英文字段 → (website, 中文列 dict)。"""
-    website = _text(record.get("website")).lower()
-    title = _text(record.get("title"))
-    url = _text(record.get("detail_url"))
-    if not website or not title or not url:
-        raise ValueError("缺少 website、title 或 detail_url")
-    abstract = _text(record.get("summary"))
-    content = _text(record.get("content")) or abstract
-    zh = {
-        "标题": title,
-        "发布时间": _text(record.get("publish_time")),
-        "发布日期": _text(record.get("publish_date")) or _text(record.get("publish_time"))[:10],
-        "作者": _text(record.get("author")),
-        "摘要": abstract,
-        "详情页URL": url,
-        "来源信息": _text(record.get("source")) or SOURCE_NAMES.get(website, website),
-        "标签": _text(record.get("tags")),
-        "文章类型": _text(record.get("article_type")) or "科研论文-预印本",
-        "原文内容": content,
-    }
-    return website, zh
-
-
 def write_zh_rows_by_website(rows_by_website: Mapping[str, list[dict[str, str]]]) -> dict[str, int]:
     """按 website 批量 INSERT IGNORE，返回各站新插入条数。"""
     load_project_env()
@@ -163,29 +152,25 @@ def write_papers_to_mysql(rows: list[Mapping[str, Any]]) -> dict[str, Any]:
     }
 
 
-def write_en_records_to_mysql(records: list[Mapping[str, Any]]) -> dict[str, Any]:
-    """db_papers 英文字段行 → aiot_spider_paper。"""
+def write_excel_copies(rows: list[Mapping[str, Any]], output_dir: str | Path | None = None) -> dict[str, str]:
+    """按 website 把窗口内论文合并写入 output 目录下的 Excel 副本。"""
+    com = _import_common_paper_v2()
+    out_dir = Path(output_dir) if output_dir else default_excel_dir()
+    out_dir.mkdir(parents=True, exist_ok=True)
     by_site: dict[str, list[dict[str, str]]] = defaultdict(list)
-    errors = []
-    for record in records:
+    for row in rows:
         try:
-            website, zh = en_record_to_zh_row(record)
-            by_site[website].append(zh)
-        except Exception as exc:
-            errors.append({
-                "title": record.get("title"),
-                "detail_url": record.get("detail_url"),
-                "error": str(exc),
-            })
-    inserted = write_zh_rows_by_website(by_site)
-    return {
-        "mapped": sum(len(v) for v in by_site.values()),
-        "inserted": inserted,
-        "inserted_total": sum(inserted.values()),
-        "errors": errors,
-        "table": os.environ.get("PAPER_MYSQL_TABLE", "aiot_spider_paper"),
-        "database": os.environ.get(
-            "PAPER_MYSQL_DATABASE",
-            os.environ.get("INNOVATION_MYSQL_DATABASE", ""),
-        ),
-    }
+            website, zh = paper_to_zh_row(row)
+        except Exception:
+            continue
+        by_site[website].append(zh)
+
+    written: dict[str, str] = {}
+    for website, zh_rows in by_site.items():
+        if not website:
+            continue
+        path = out_dir / f"{website}.xlsx"
+        existing_df = com.load_existing_excel(str(path))
+        com.write_merged_excel_only(existing_df, zh_rows, str(path))
+        written[website] = str(path)
+    return written

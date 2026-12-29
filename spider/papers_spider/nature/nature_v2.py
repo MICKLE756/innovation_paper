@@ -50,7 +50,7 @@ from common import html as com_html
 
 WEBSITE_KEY = "nature"
 BASE_URL = "https://www.nature.com"
-OUTPUT_FILE = os.environ.get("PAPER_OUTPUT_FILE", "nature_papers_v2.xlsx")
+OUTPUT_FILE = com.resolve_output_file(WEBSITE_KEY, "nature.xlsx")
 
 # 多栏目采集（news / news-and-views / reviews 已 404，合并为 reviews-and-analysis）
 LIST_SECTIONS = [

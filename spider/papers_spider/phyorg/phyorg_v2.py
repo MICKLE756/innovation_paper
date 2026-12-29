@@ -57,7 +57,7 @@ from common import html as com_html
 
 WEBSITE_KEY = "phyorg"
 BASE_URL = "https://phys.org"
-OUTPUT_FILE = os.environ.get("PAPER_OUTPUT_FILE", "physorg_papers_v2.xlsx")
+OUTPUT_FILE = com.resolve_output_file(WEBSITE_KEY, "phyorg.xlsx")
 
 RSS_FEEDS = [
     "https://phys.org/rss-feed/",

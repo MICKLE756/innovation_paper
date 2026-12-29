@@ -112,14 +112,13 @@ except ModuleNotFoundError:
         @staticmethod
         def get_output_file(site_key: str, *, default_name: str) -> str:
             name = _cfg_env_first("TECHNODE_OUTPUT_FILE") or default_name
-            out_dir = _cfg_env_first("INNOVATION_OUTPUT_DIR")
-            if out_dir:
-                try:
-                    os.makedirs(out_dir, exist_ok=True)
-                    return os.path.join(out_dir, name)
-                except Exception:
-                    pass
-            path = os.path.join(_SCRIPT_DIR, name) if not os.path.isabs(name) else name
+            out_dir = _cfg_env_first("INNOVATION_OUTPUT_DIR") or os.path.normpath(
+                os.path.join(_SCRIPT_DIR, "..", "..", "..", "output", "daily", "innovation")
+            )
+            path = name if os.path.isabs(name) else os.path.join(out_dir, name)
+            parent = os.path.dirname(path)
+            if parent:
+                os.makedirs(parent, exist_ok=True)
             return path
 
     cfg = _InlineCfg()
